@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowCity | Campus Crowd Simulator</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brandmark">F</span><span>FlowCity<small>Campus movement insights</small></span></a>
+  <nav><a href="#dashboard">Dashboard</a><a href="#how">How it works</a><a href="#history">History</a></nav>
+  <span class="live"><i></i> Demo mode</span>
+</header>
+<main>
+<section class="hero">
+  <div><p class="eyebrow">SMART CAMPUS • SIMPLE DECISIONS</p>
+  <h1>Make campus movement<br><em>flow better.</em></h1>
+  <p class="sub">A simple crowd simulation dashboard to explore campus density, spot potential congestion and compare route options during college events.</p>
+  <a class="primary" href="#dashboard">Run a simulation <b>→</b></a>
+  </div>
+  <div class="hero-art">
+    <div class="art-label">CAMPUS OVERVIEW <span>● SAMPLE DATA</span></div>
+    <div class="campus-map">
+      <div class="road r1"></div><div class="road r2"></div><div class="road r3"></div>
+      <div class="building b1">MAIN<br>GATE</div><div class="building b2">LIBRARY</div>
+      <div class="building b3">BLOCK A</div><div class="building b4">AUDITORIUM</div>
+      <div class="pin p1">●</div><div class="pin p2">●</div><div class="pin p3">●</div>
+      <div class="map-legend"><span><i class="low"></i> Low</span><span><i class="med"></i> Medium</span><span><i class="high"></i> High</span></div>
+    </div>
+  </div>
+</section>
+<section class="stats">
+ <div><span class="stat-icon">⌖</span><span class="stat-label">CAMPUS AREAS</span><strong>04</strong><small>Sample locations</small></div>
+ <div><span class="stat-icon">↗</span><span class="stat-label">ROUTE OPTIONS</span><strong>02</strong><small>Illustrative paths</small></div>
+ <div><span class="stat-icon">◉</span><span class="stat-label">DATA SOURCE</span><strong>Simulated</strong><small>Not live crowd tracking</small></div>
+</section>
+<section id="dashboard" class="dashboard">
+ <div class="section-head"><div><p class="eyebrow">INTERACTIVE TOOL</p><h2>Run crowd simulation</h2><p>Enter a sample crowd level to see the estimated density category.</p></div><span class="step">01 / SIMULATE</span></div>
+ <div class="workgrid">
+  <div class="panel form-panel">
+   <h3>Simulation inputs</h3><label for="area">Select campus area</label>
+   <select id="area"><option>Main Gate</option><option>Central Corridor</option><option>Library Entrance</option><option>Auditorium</option></select>
+   <label for="crowd">Crowd level <span class="muted">(sample value: 0–100)</span></label>
+   <div class="range-row"><input id="crowd" type="range" min="0" max="100" value="45"><strong id="crowdValue">45</strong></div>
+   <div class="range-labels"><span>Low</span><span>High</span></div>
+   <button id="runBtn" class="primary full">Analyse crowd level <b>→</b></button>
+   <p class="fine">This prototype uses rule-based sample thresholds. It does not use cameras, sensors or real-time campus data.</p>
+  </div>
+  <div class="panel result-panel">
+   <div class="result-top"><h3>Simulation result</h3><span id="resultTag" class="tag neutral">Awaiting input</span></div>
+   <div class="result-empty" id="empty"><div class="pulse">◎</div><h3>Your result will appear here</h3><p>Select an area and run the simulation.</p></div>
+   <div id="result" hidden>
+    <p class="muted small" id="resultArea">SELECTED AREA</p><div class="density"><strong id="densityText">Medium</strong><span>Estimated crowd density</span></div>
+    <div class="meter"><span id="meterFill"></span></div>
+    <div class="recommendation"><b>Suggested action</b><p id="recommendation"></p></div>
+    <h4>Route comparison</h4><div class="routes" id="routes"></div>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="how" class="how">
+ <p class="eyebrow">PROCESS</p><h2>From input to insight</h2>
+ <div class="howgrid"><article><b>01</b><h3>Choose an area</h3><p>Select one of the sample campus locations.</p></article><article><b>02</b><h3>Enter crowd level</h3><p>Provide a sample crowd value for the selected area.</p></article><article><b>03</b><h3>Review suggestions</h3><p>See a density category and compare illustrative routes.</p></article></div>
+</section>
+<section id="history" class="history">
+ <div class="section-head"><div><p class="eyebrow">SAVED ACTIVITY</p><h2>Recent simulations</h2><p>Records stored by the Flask and SQLite backend.</p></div><button id="refreshBtn" class="secondary">Refresh ↻</button></div>
+ <div class="table-wrap"><table><thead><tr><th>Area</th><th>Crowd input</th><th>Density</th><th>Time</th></tr></thead><tbody id="historyBody"><tr><td colspan="4">Loading records…</td></tr></tbody></table></div>
+</section>
+</main>
+<footer><span>FlowCity © 2026</span><span>Campus Crowd Movement Simulation & Route Comparison</span><span>Academic prototype • Sample data only</span></footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
